@@ -1,3 +1,6 @@
+
+# SZL Holo Space v2
+from szl_holo_space_v2 import SZL_HOLO_CSS, SZL_HOLO_HEAD
 import os, json, time, hmac, hashlib, re
 import gradio as gr
 import requests
@@ -80,7 +83,7 @@ HEAD = '''# The Abstention Receipt Wall
 - Source: [github.com/szlholdings](https://github.com/szlholdings) - Models: [huggingface.co/SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS)
 '''
 
-with gr.Blocks(title='Abstention Receipt Wall') as demo:
+with gr.Blocks(title='Abstention Receipt Wall', css=SZL_HOLO_CSS, head=SZL_HOLO_HEAD) as demo:
     gr.Markdown(HEAD)
     with gr.Row():
         with gr.Column():
