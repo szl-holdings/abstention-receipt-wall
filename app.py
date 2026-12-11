@@ -1,3 +1,6 @@
+
+# SZL Holographic Space Fabric v2
+from szl_hologram_assets import A11OY_HOLO_CSS, A11OY_HOLO_HEAD, merge_hologram_css, merge_hologram_head
 import os, json, time, hmac, hashlib, re
 import gradio as gr
 import requests
@@ -80,7 +83,7 @@ HEAD = '''# The Abstention Receipt Wall
 - Source: [github.com/szlholdings](https://github.com/szlholdings) - Models: [huggingface.co/SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS)
 '''
 
-with gr.Blocks(title='Abstention Receipt Wall') as demo:
+with gr.Blocks(title='Abstention Receipt Wall', css=A11OY_HOLO_CSS, head=A11OY_HOLO_HEAD) as demo:
     gr.Markdown(HEAD)
     with gr.Row():
         with gr.Column():
