@@ -31,6 +31,11 @@ def ask(prompt):
     prompt = (prompt or '').strip()
     if not prompt:
         return {'error': 'Enter a prompt to mint a receipt.'}, wall_rows()
+    # A receipt MAC requires a configured secret; an empty key is public.
+    # Refuse before inference, signing or ledger access.
+    if not SECRET.strip():
+        return {'schema': SCHEMA, 'decision': 'ERROR_FAIL_CLOSED',
+                'error': 'RECEIPT_SIGNING_UNAVAILABLE'}, []
     ts = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     psha = hashlib.sha256(prompt.encode()).hexdigest()
     try:
