@@ -2,10 +2,21 @@
 
 Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/abstention-receipt-wall](https://huggingface.co/spaces/SZLHOLDINGS/abstention-receipt-wall), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
 
+## Scope and data boundary
+
+This repository is an operational GitHub-side source mirror of the Hugging Face Space SZLHOLDINGS/abstention-receipt-wall. It carries the Space frontend, backend and Dockerfile. Clinical scope and data-acceptance limits are UNKNOWN; the excerpt does not establish a non-clinical scope or state whether PHI or patient data are excluded.
+
 ## Run it
 
 - ```bash
 docker build -t abstention-receipt-wall . && docker run -p 7860:7860 abstention-receipt-wall
+## What this is NOT
+
+- It is not the live instance; the live instance is the Hugging Face Space at https://huggingface.co/spaces/SZLHOLDINGS/abstention-receipt-wall.
+- It is not an answer-only application; the described model either answers or abstains.
+- It is not a repository containing the Space binaries; the excerpt states that binaries remain on the Space.
+- The described receipts are not unsigned or unledgered; they are described as cryptographically signed, and every receipt is ledgered into the Neon system-of-record.
+
 ```
 - Live instance: https://huggingface.co/spaces/SZLHOLDINGS/abstention-receipt-wall
 
