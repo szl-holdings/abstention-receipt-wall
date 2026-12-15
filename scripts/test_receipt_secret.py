@@ -36,6 +36,16 @@ class ReceiptSecretTests(unittest.TestCase):
                 for name in ("brain_call", "ledger", "wall_rows"):
                     scope[name].assert_not_called()
 
+    def test_unconfigured_empty_prompt_never_reads_wall(self):
+        for prompt in ("", "  ", None):
+            with self.subTest(prompt=prompt):
+                scope = self.load("")
+                receipt, rows = scope["ask"](prompt)
+                self.assertEqual(receipt["error"], "RECEIPT_SIGNING_UNAVAILABLE")
+                self.assertEqual(rows, [])
+                for name in ("brain_call", "ledger", "wall_rows"):
+                    scope[name].assert_not_called()
+
     def test_configured_key_preserves_receipt_contract(self):
         scope = self.load("offline-fixture-key")
         receipt, _ = scope["ask"]("fixture")
